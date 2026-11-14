@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack It Up | Plan Your Website Stack | Dan the Digital Man</title>
+<meta name="description" content="Pick what your website needs and see the exact tools, free-tier limits, production risks and setup steps. A free planning tool from Dan the Digital Man.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/jpeg" sizes="32x32" href="/favicon.jpg">
+<link rel="apple-touch-icon" href="/favicon.jpg">
+<link rel="canonical" href="https://stackitup.dtdm.us/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dan the Digital Man">
+<meta property="og:title" content="Stack It Up | Plan Your Website Stack | Dan the Digital Man">
+<meta property="og:description" content="Pick what your website needs and see the exact tools, free-tier limits, production risks and setup steps. A free planning tool from Dan the Digital Man.">
+<meta property="og:url" content="https://stackitup.dtdm.us/">
+<meta property="og:image" content="https://dtdm.us/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stack It Up | Plan Your Website Stack | Dan the Digital Man">
+<meta name="twitter:description" content="Pick what your website needs and see the exact tools, free-tier limits, production risks and setup steps. A free planning tool from Dan the Digital Man.">
+<meta name="twitter:image" content="https://dtdm.us/images/preview.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050d18;
+  --blue:#0088ff;
+  --blue-dim:rgba(0,136,255,.35);
+  --blue-faint:rgba(0,136,255,.08);
+  --text:#cfe6ff;
+  --muted:#8fb0cf;
+  --panel:rgba(5,13,24,.88);
+  --panel-2:rgba(9,22,40,.92);
+  --line:rgba(0,136,255,.18);
+  --green:#4ade80;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:'Share Tech Mono',monospace;
+  --display:'Orbitron',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+#rain{position:fixed;inset:0;z-index:0;opacity:.35}
+.grid{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,136,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,136,255,.06) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.scan{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px);
+}
+main,header,footer{position:relative;z-index:3}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+header.hero{padding:72px 0 40px;text-align:center}
+.eyebrow{color:var(--blue);letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+.topbar{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px}
+.topnav{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:10px}
+.navlink{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);text-decoration:none;padding:8px 14px;border:1px solid var(--blue-dim);background:var(--blue-faint)}
+.navlink:hover,.navlink:focus-visible{border-color:var(--blue);box-shadow:0 0 14px var(--blue-dim);color:#fff;outline:none}
+.navlink.mail{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media (max-width:760px){
+  .topbar{flex-direction:column;gap:12px}
+  .topnav{position:static;transform:none}
+}
+h1{
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(34px,7vw,68px);line-height:1.08;margin:14px 0 16px;
+  color:#fff;text-shadow:0 0 24px var(--blue-dim);
+}
+h1 span{color:var(--blue)}
+.lede{max-width:700px;margin:0 auto 26px;color:#b3cde6;font-size:17px;font-family:var(--sans)}
+.jump{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;font-family:var(--display);font-weight:700;font-size:13px;
+  letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  padding:13px 22px;border:1px solid var(--blue);color:#fff;background:var(--blue);
+  transition:box-shadow .2s,transform .2s,background .2s;
+}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 22px var(--blue);transform:translateY(-1px);outline:none}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-faint)}
+.btn.small{font-family:var(--sans);font-size:13px;letter-spacing:.04em;padding:10px 16px;text-transform:none}
+
+/* Sections */
+section{padding:44px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3.2vw,30px);color:#fff}
+.tag{color:var(--blue);font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+.sec-sub{color:#b3cde6;margin-bottom:26px;max-width:720px;font-family:var(--sans);font-size:16px}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{
+  background:var(--panel);
+  border:1px solid var(--blue-dim);
+  padding:20px;display:flex;flex-direction:column;gap:10px;
+  position:relative;font-family:var(--sans);
+}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--blue)}
+.card::before{top:-1px;left:-1px;border-right:none;border-bottom:none}
+.card::after{bottom:-1px;right:-1px;border-left:none;border-top:none}
+.card .step{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--blue);text-transform:uppercase}
+.card h3{font-size:19px;font-weight:700;color:#fff;line-height:1.3}
+.card p{color:#c3d9ef;font-size:15.5px;line-height:1.55}
+.privacy-note{margin-top:18px;font-family:var(--sans);font-size:14px;color:var(--muted)}
+
+/* Planner (intake model) */
+.planner{font-family:var(--sans)}
+.pt{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin:34px 0 14px}
+.pt:first-of-type{margin-top:0}
+.group-title{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:#7fa3c7;margin:18px 0 8px;font-weight:600}
+.group-title:first-child{margin-top:0}
+
+.status-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:820px){.status-grid,.results{grid-template-columns:1fr !important}}
+.status-card{background:var(--panel);border:1px solid var(--blue-dim);padding:16px}
+.status-card label{display:block;font-size:13px;color:#a9c4de;margin-bottom:8px;font-weight:600}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap}
+.radio-row button{
+  flex:1 1 90px;background:var(--panel-2);border:1px solid var(--blue-dim);color:var(--text);
+  padding:9px 10px;font-size:13px;font-family:var(--sans);cursor:pointer;transition:.15s;
+}
+.radio-row button.active{background:rgba(0,136,255,.22);border-color:var(--blue);color:#fff}
+.radio-row button:hover:not(.active){border-color:var(--blue)}
+.radio-row button:focus-visible,.feature-item:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.status-hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+.feature-list{display:flex;flex-direction:column;gap:8px}
+.feature-item{
+  background:var(--panel);border:1px solid var(--line);padding:13px 16px;
+  display:flex;align-items:flex-start;gap:12px;cursor:pointer;transition:.15s;
+}
+.feature-item:hover{border-color:var(--blue-dim)}
+.feature-item.checked{background:var(--panel-2);border-color:var(--blue)}
+.checkmark{
+  width:18px;height:18px;border:1.5px solid #4a6a8c;flex-shrink:0;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+.feature-item.checked .checkmark{background:var(--blue);border-color:var(--blue)}
+.checkmark svg{width:11px;height:11px;opacity:0;transition:.1s}
+.feature-item.checked .checkmark svg{opacity:1}
+.feature-text .ftitle{font-size:14.5px;font-weight:600;color:#fff}
+.feature-text .fdesc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+.results{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pcard{background:var(--panel);border:1px solid var(--blue-dim);padding:18px 18px 20px}
+.pcard h3{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin:0 0 12px;font-weight:400}
+.pcard.wide{margin-top:16px}
+.integ-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.integ-row:last-child{border-bottom:none}
+.integ-row .lyr{color:#7fa3c7;font-family:var(--mono);font-size:11px;margin-right:6px}
+.integ-row .inote{color:var(--muted);font-size:11.5px}
+.pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.pill.auto{background:rgba(74,222,128,.12);color:var(--green)}
+.pill.live{background:rgba(251,191,36,.14);color:var(--amber)}
+
+.risk-row{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5}
+.risk-row:last-child{border-bottom:none}
+.risk-row .rname{font-weight:600;font-size:13.5px;color:#fff}
+.risk-row .rtext{color:#b8cde3;font-size:12.5px;margin-top:2px}
+.rtag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em;margin-left:6px;vertical-align:1px}
+.rtag.crit{background:rgba(248,113,113,.16);color:var(--red)}
+.rtag.unv{background:rgba(251,191,36,.14);color:var(--amber)}
+.rtag.cost{background:rgba(0,136,255,.18);color:#9fd0ff}
+
+.gap-panel{margin-top:16px;background:var(--panel);border:1px solid var(--red);padding:18px 18px 20px}
+.gap-panel h3{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--red);margin:0 0 12px;font-weight:400}
+.gap-item{display:flex;gap:10px;padding:8px 0;font-size:13px;line-height:1.5;color:#c4d6ea}
+.gap-item .gdot{width:6px;height:6px;border-radius:50%;background:var(--red);margin-top:7px;flex-shrink:0}
+.gap-item b{color:#fff}
+
+.prep-panel{margin-top:16px;background:var(--panel);border:1px solid var(--blue);padding:18px 18px 20px}
+.prep-panel h3{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin:0 0 4px;font-weight:400}
+.prep-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.prep-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prep-item:last-child{border-bottom:none}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--amber);margin-top:7px;flex-shrink:0}
+.plabel{font-size:13.5px;font-weight:600;margin-bottom:2px;color:#fff}
+.ptext{font-size:12.5px;color:#b8cde3;line-height:1.5}
+
+.timeline{margin-top:32px;background:var(--panel);border:1px solid var(--blue-dim);padding:22px}
+.timeline h3{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin:0 0 18px;font-weight:400}
+.tl-step{display:flex;gap:16px;padding-bottom:22px}
+.tl-step:last-child{padding-bottom:0}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.tl-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid;flex-shrink:0}
+.tl-line{width:2px;flex:1;background:var(--line);margin-top:4px}
+.tl-content{padding-top:3px}
+.tl-label{font-size:14.5px;font-weight:600;color:#fff}
+.tl-sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.tl-items{font-size:12px;color:#a9c4de;margin-top:6px;line-height:1.6}
+.dot-none{border-color:var(--blue);color:var(--blue);background:rgba(0,136,255,.1)}
+.dot-live{border-color:var(--amber);color:var(--amber);background:rgba(251,191,36,.1)}
+.dot-async{border-color:var(--red);color:var(--red);background:rgba(248,113,113,.1)}
+.dot-auto{border-color:var(--green);color:var(--green);background:rgba(74,222,128,.1)}
+.legend{display:flex;gap:18px;margin-top:24px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot-sm{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.copy-status{font-size:13px;color:var(--green);min-height:1.2em}
+.foot-note{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.6}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--blue-dim);margin-top:30px}
+footer a{color:var(--blue);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.fine{font-size:11px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.feature-item,.radio-row button{transition:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="grid" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="eyebrow">// dan the digital man</div>
+      <nav class="topnav" aria-label="Site links">
+        <a class="navlink" href="https://dtdm.us/learn/">Blog</a>
+        <a class="navlink mail" href="mailto:dan@dtdm.us">&#9993; dan@dtdm.us</a>
+      </nav>
+    </div>
+    <h1>Stack It <span>Up.</span></h1>
+    <p class="lede">Pick what your website needs. See the exact tools it takes, the free-tier limits you will hit, the risks to close before launch, and what to have ready for setup.</p>
+    <div class="jump">
+      <a class="btn" href="#planner">Start Planning</a>
+      <a class="btn ghost" href="#how">How It Works</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head"><h2>How It Works</h2><span class="tag">three steps</span></div>
+      <p class="sec-sub">A website is a stack of small parts: a domain, hosting, a place to keep data, email, payments. This tool shows which parts your idea needs and what each one costs you in time, money and risk.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="step">Step 1</span>
+          <h3>Say where you are</h3>
+          <p>Tell it whether you already have a domain, an email address and a GitHub account.</p>
+        </article>
+        <article class="card">
+          <span class="step">Step 2</span>
+          <h3>Pick what it must do</h3>
+          <p>Check the features you want: forms, a store, logins, bookings, AI, scheduled jobs. Pick more than one.</p>
+        </article>
+        <article class="card">
+          <span class="step">Step 3</span>
+          <h3>Read your plan</h3>
+          <p>Get the required tools, their free-tier limits, the production gaps to close, what to have ready, and how a setup session would run.</p>
+        </article>
+      </div>
+      <p class="privacy-note">Nothing you select is sent or stored. Your choices stay in this browser tab until you close it.</p>
+    </div>
+  </section>
+
+  <section id="planner" class="planner">
+    <div class="wrap">
+      <div class="sec-head"><h2>Your Stack</h2><span class="tag">pick &rarr; plan</span></div>
+      <p class="sec-sub">Select what applies. Required tools, limits and setup steps update as you go.</p>
+
+      <div class="pt">1 · Starting point</div>
+      <div class="status-grid">
+        <div class="status-card">
+          <label id="lblDomain">Domain / website</label>
+          <div class="radio-row" id="domainRow" role="group" aria-labelledby="lblDomain">
+            <button type="button" data-val="has">Already have it</button>
+            <button type="button" data-val="needs" class="active">Needs to be set up</button>
+          </div>
+          <div class="status-hint">Existing domain: nameservers move to Cloudflare DNS.</div>
+        </div>
+        <div class="status-card">
+          <label id="lblEmail">Email address</label>
+          <div class="radio-row" id="emailRow" role="group" aria-labelledby="lblEmail">
+            <button type="button" data-val="has">Already have it</button>
+            <button type="button" data-val="forward" class="active">Forwarding (free)</button>
+            <button type="button" data-val="mailbox">Full mailbox</button>
+          </div>
+          <div class="status-hint">Forwarding relays info@yourdomain to an existing inbox; it is not a mailbox. Full mailbox = Google Workspace.</div>
+        </div>
+        <div class="status-card">
+          <label id="lblGithub">GitHub account</label>
+          <div class="radio-row" id="githubRow" role="group" aria-labelledby="lblGithub">
+            <button type="button" data-val="has">Already have it</button>
+            <button type="button" data-val="needs" class="active">Needs to be set up</button>
+          </div>
+          <div class="status-hint">Every build is stored in a GitHub repository.</div>
+        </div>
+      </div>
+
+      <div class="pt">2 · Functionality needed</div>
+      <div class="feature-list" id="featureList"></div>
+
+      <div class="results">
+        <div class="pcard">
+          <h3>Required integrations</h3>
+          <div id="integList"></div>
+        </div>
+        <div class="pcard">
+          <h3>Summary</h3>
+          <div id="summaryBox" style="font-size:13.5px; line-height:1.7; color:#c4d6ea;"></div>
+        </div>
+      </div>
+
+      <div class="pcard wide" id="riskCard" style="display:none;">
+        <h3>Free-tier limits and risks</h3>
+        <div id="riskList"></div>
+      </div>
+
+      <div class="gap-panel" id="gapPanel" style="display:none;">
+        <h3>Production gaps to close before launch</h3>
+        <div id="gapList"></div>
+      </div>
+
+      <div class="prep-panel" id="prepPanel" style="display:none;">
+        <h3>What to have ready</h3>
+        <div class="prep-sub">Have these on hand before a live setup session. They are restated as a yes/no check in the first 2 minutes.</div>
+        <div id="prepList"></div>
+      </div>
+
+      <div class="timeline">
+        <h3>Setup session structure</h3>
+        <div id="tlSteps"></div>
+        <div class="legend">
+          <span><span class="dot-sm" style="background:var(--blue)"></span>No human needed</span>
+          <span><span class="dot-sm" style="background:var(--green)"></span>Automated setup</span>
+          <span><span class="dot-sm" style="background:var(--amber)"></span>Handled in the single live session</span>
+          <span><span class="dot-sm" style="background:var(--red)"></span>Self-serve confirmation after (no session)</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn small" id="copyPlan">Copy my plan</button>
+        <a class="btn small ghost" id="mailPlan" href="mailto:dan@dtdm.us">&#9993; Email my plan to Dan</a>
+        <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="foot-note">
+        Layers: 0 = domain, Cloudflare, GitHub · 1 = a Worker · 2 = Cloudflare storage (D1, KV, R2) · 3 = external services (Resend, Stripe, Supabase, Turnstile, Zero Trust) · 4 = a real server (Railway, Mongo). Layers 0–3 stay on free tiers; layer 4 is the first that costs money by default.<br>
+        Limits checked 2026-11-14 and may change; confirm on each vendor's page before you commit. Not verified: MailerLite limits, booking-vendor limits, D1 and Mongo backup features, custom-endpoint rate limiting. Confirm before storing customer data.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="yr"></span> Dan the Digital Man &middot; <a href="https://dtdm.us">dtdm.us</a></p>
+    <p class="fine" style="margin-top:8px"><a href="https://home.dtdm.us/privacy.html">Privacy Policy</a> &middot; <a href="https://home.dtdm.us/terms.html">Terms of Service</a></p>
+  </div>
+</footer>
+
+<script>
+// type: auto | live. layer: 0-4 (stack layer). risk/crit/unv/cost feed the limits card.
+const INTEGRATIONS = {
+  domain:   { label: "Domain registration (Cloudflare Registrar)", type: "auto", layer: 0, prep: null },
+  dns:      { label: "Cloudflare DNS, SSL, CDN, DDoS, free WAF", type: "auto", layer: 0, prep: null },
+  github:   { label: "GitHub account + repo", type: "live", layer: 0,
+              note: "CAPTCHA-gated signup if new account",
+              prep: "An email address to register with (can be the new custom one). No ID required." },
+  cfstatic: { label: "Cloudflare Workers Static Assets + Workers Builds (static hosting, GitHub auto-deploy)", type: "auto", layer: 0,
+              risk: "Free: 20,000 files per version, 25 MiB per file, 3,000 build minutes per month. Static asset requests are free and unlimited.",
+              prep: null },
+  webanalytics: { label: "Cloudflare Web Analytics", type: "auto", layer: 0, prep: null },
+  gbp:      { label: "Google Business Profile + Search Console", type: "live", layer: 0,
+              note: "Outside the hosting stack",
+              risk: "Not a hosting item. The site must list name, phone, service area, hours and services.",
+              prep: "Business name, address, phone, service area, hours and services. Google chooses the verification method." },
+
+  cfworker: { label: "Cloudflare Workers (backend logic, secrets, logs)", type: "auto", layer: 1,
+              risk: "Every form, API and webhook request counts toward Worker requests. API keys live in Worker secrets, never in the repo.",
+              prep: null },
+  cron:     { label: "Worker Cron Triggers (scheduled jobs)", type: "auto", layer: 1,
+              risk: "Free: 5 triggers per account, 10 ms CPU per invocation. A heavy job needs Workers Paid or Railway.",
+              prep: null },
+  workersai:{ label: "Workers AI (LLM inside Cloudflare)", type: "auto", layer: 1,
+              risk: "Free pool: 10,000 neurons per day, shared across all models, then $0.011 per 1,000 neurons. Large models burn it fast.",
+              cost: true, prep: null },
+
+  d1:       { label: "Cloudflare D1 (relational database)", type: "auto", layer: 2,
+              risk: "Free: 5 GB, 5M rows read per day, 100,000 rows written per day. At the daily limit, queries stop until you upgrade.",
+              unv: "Backup feature not verified.", prep: null },
+  kv:       { label: "Cloudflare KV (small saved settings and counters)", type: "auto", layer: 2,
+              risk: "Free: 1 GB stored, 100,000 reads per day, 1,000 writes per day. Built for values that are read often and changed rarely.",
+              prep: null },
+  r2:       { label: "Cloudflare R2 (file and image storage)", type: "auto", layer: 2,
+              risk: "Free: 10 GB, 1M writes/lists and 10M reads per month, free egress. Operations still count.",
+              prep: null },
+
+  turnstile:{ label: "Cloudflare Turnstile (bot protection)", type: "auto", layer: 3,
+              risk: "Free: unlimited requests, 20 widgets per account, 7 days of analytics. The cap matters only with many client sites on one account. Rate limiting on custom endpoints is a build item in the Worker.",
+              unv: "Custom-endpoint rate limiting not verified.", prep: null },
+  emailroute:{ label: "Cloudflare Email Routing (inbound forwarding)", type: "live", layer: 3,
+              note: "one verification click",
+              risk: "Forwarding only. It is not a mailbox. Unlimited addresses, free.",
+              prep: "Access to the inbox that will receive the forwarded mail. Cloudflare sends it one verification email." },
+  resend:   { label: "Resend (transactional email)", type: "live", layer: 3,
+              note: "account signup + API key",
+              risk: "Free: 3,000 per month, 100 per day, 1 domain. Sending pauses at the limit. Received emails count against the same quota. 100 per day is the real cap.",
+              prep: "An email address to register the account with. The sending domain must be on Cloudflare DNS." },
+  mailerlite:{ label: "MailerLite (newsletter and campaigns)", type: "live", layer: 3,
+              note: "account signup",
+              risk: "Limits not verified.", unv: "Limits not verified.",
+              prep: "An email address for the account, plus the sender name and address." },
+  supabase: { label: "Supabase Auth (public customer logins)", type: "live", layer: 3,
+              note: "account signup",
+              risk: "Free: 50,000 monthly active users, 500 MB database, 1 GB file storage, 5 GB bandwidth, 2 projects. Free projects pause after 1 week of inactivity; Pro removes the pause. Production risk for a client site.",
+              crit: true,
+              prep: "An email address to register with." },
+  oauth:    { label: "OAuth app registration (Google / social sign-in)", type: "live", layer: 3,
+              note: "one consent click",
+              prep: "Nothing beyond being logged into the relevant account." },
+  zerotrust:{ label: "Cloudflare Zero Trust (staff login gate)", type: "live", layer: 3,
+              note: "login method and access policy set in session",
+              risk: "Free for up to 50 users. Fits staff access, not public customer logins.",
+              prep: "The email addresses of every staff member who needs access." },
+  stripe:   { label: "Stripe / PayPal (payments)", type: "live", layer: 3,
+              note: "Docs + bank linking done live. Micro-deposit confirmation happens after, self-serve.", asyncTail: true,
+              risk: "The source chart covers Stripe Checkout only; PayPal was not checked. Fees were not checked.",
+              prep: "Government-issued photo ID — either webcam-ready at the time of the session, or a clear photo already saved to your device. SSN (individual) or EIN (business). Bank account and routing number." },
+  stripewh: { label: "Stripe webhook Worker (signature check + idempotency)", type: "auto", layer: 3,
+              risk: "Highest-risk gap. Verify the Stripe-Signature header against the raw body. Add idempotency checks so retries do not duplicate fulfillment. Neither is optional.",
+              crit: true, prep: null },
+  booking:  { label: "Booking and scheduling (hosted embed)", type: "live", layer: 3,
+              note: "vendor account signup",
+              risk: "Vendor limits not verified.", unv: "Vendor limits not verified.",
+              prep: "Services, durations, working hours and any deposit rules." },
+  aikey:    { label: "External LLM API key (stored as a Worker secret)", type: "live", layer: 3,
+              note: "console signup, one click",
+              risk: "Per-call API cost on the provider's plan.", cost: true,
+              prep: "An email address and a card on file if a paid tier is needed immediately." },
+  gwork:    { label: "Google Workspace (full mailboxes)", type: "live", layer: 3,
+              note: "ToS + billing click-through",
+              risk: "Paid. Price was not checked in the source chart.", cost: true,
+              prep: "Phone number for SMS/call verification. A card for billing (even if starting free tier)." },
+
+  mongo:    { label: "MongoDB Atlas M0 (document database)", type: "auto", layer: 4,
+              risk: "Free: 512 MB, up to 100 operations per second. Use only if the data is document-shaped or the app already uses Mongo. D1 covers most small-client data.",
+              unv: "Backup feature not verified.", prep: null },
+  railway:  { label: "Railway (persistent server)", type: "live", layer: 4,
+              note: "GitHub OAuth signup, one click",
+              risk: "After a one-time $5 trial credit, Hobby is $5 per month including $5 of usage. No permanent free tier. The only component here that forces a monthly bill.",
+              cost: true,
+              prep: "An existing GitHub account (set up earlier in the same session). A payment method for the $5 per month plan." }
+};
+
+// group = heading in the checklist
+const FEATURES = [
+  { id: "static",   group: "Site and content", title: "Simple website (portfolio / brochure)", desc: "Pages only: no server code, accounts or database. Hosted online tools placed on a page (a scheduling widget, a newsletter signup) and tools that run in the visitor's browser still count as static. Anything that sends the site a submission does not; see the form options below.", integ: [] },
+  { id: "browser_tool", group: "Site and content", title: "Interactive tool in the page", desc: "Calculator, quiz or filter that runs in the visitor's browser and stores nothing. Counts as static.", integ: [] },
+  { id: "edit_simple", group: "Site and content", title: "Owner-editable content (simple)", desc: "Menu, hours or specials kept as files in the repo; every edit redeploys", integ: [] },
+  { id: "edit_admin", group: "Site and content", title: "Owner-editable content (admin screen)", desc: "Owner edits through a dashboard interface using a login", integ: ["cfworker","d1","zerotrust"] },
+  { id: "local",    group: "Site and content", title: "Local search presence", desc: "Show on Google Search and Maps", integ: ["gbp"] },
+
+  { id: "form",     group: "Capture and communicate", title: "Contact or quote request", desc: "Visitor sends a message and the owner is emailed", integ: ["cfworker","turnstile","resend"] },
+  { id: "records_form", group: "Capture and communicate", title: "Forms that save records", desc: "Applications, surveys or intake questionnaires whose submissions are stored and reviewed later", integ: ["cfworker","turnstile","d1"] },
+  { id: "newsletter", group: "Capture and communicate", title: "Newsletter and marketing email", desc: "Hosted signup form, lists and campaigns; the page itself stays static", integ: ["mailerlite"] },
+  { id: "booking",  group: "Capture and communicate", title: "Booking and scheduling", desc: "Hosted online tool for appointments and deposits; the page itself stays static", integ: ["booking"] },
+  { id: "abuse",    group: "Capture and communicate", title: "Abuse and bot protection", desc: "Stop floods, scrapers and brute force on forms and endpoints", integ: ["turnstile","cfworker"] },
+
+  { id: "store",    group: "Commerce", title: "Online store", desc: "Product listings, checkout, payments", integ: ["stripe","stripewh","cfworker","d1"] },
+  { id: "payments", group: "Commerce", title: "Accept payments / donations", desc: "One-time or recurring charges", integ: ["stripe","stripewh","cfworker","d1"] },
+
+  { id: "accounts", group: "Users and data", title: "User logins / accounts", desc: "Visitors can sign up and save data", integ: ["supabase","cfworker"] },
+  { id: "social",   group: "Users and data", title: "Google / social sign-in", desc: "Adds to user logins", integ: ["supabase","cfworker","oauth"] },
+  { id: "staff",    group: "Users and data", title: "Internal dashboard or tool (staff only)", desc: "Staff log in, view and edit data", integ: ["cfworker","d1","zerotrust"] },
+  { id: "uploads",  group: "Users and data", title: "File and image storage", desc: "Uploads, galleries, downloads", integ: ["r2","cfworker"] },
+  { id: "kv",       group: "Users and data", title: "Small saved settings and counters", desc: "Saves small values the site reads often, such as a visit counter or an on/off switch for a feature. Values change rarely.", integ: ["kv","cfworker"] },
+  { id: "docdb",    group: "Users and data", title: "Document-shaped data or an existing Mongo app", desc: "Flexible JSON records; D1 is the default for everything else", integ: ["mongo","cfworker"] },
+
+  { id: "ai",       group: "Automation and AI", title: "AI-powered features", desc: "Chat, intake or translation on the site, running on Workers AI", integ: ["workersai","cfworker"] },
+  { id: "ai_ext",   group: "Automation and AI", title: "AI via an external model API", desc: "A larger model than Workers AI; key stored as a Worker secret", integ: ["aikey","cfworker"] },
+  { id: "cron",     group: "Automation and AI", title: "Scheduled jobs", desc: "Reminders, nightly syncs, cleanup", integ: ["cron","cfworker"] },
+  { id: "backend",  group: "Automation and AI", title: "Custom backend logic", desc: "Server-side processing beyond static pages, at the edge", integ: ["cfworker"] },
+
+  { id: "server",   group: "Server", title: "Persistent server, websockets, long jobs, scrapers", desc: "A process that stays running. Forces a monthly bill.", integ: ["railway"] },
+];
+
+const START_LABELS = {
+  domain: { has: "Already have a domain", needs: "Needs a domain set up" },
+  email:  { has: "Already have email", forward: "Email forwarding (free)", mailbox: "Full mailbox (Google Workspace)" },
+  github: { has: "Already have GitHub", needs: "Needs a GitHub account" }
+};
+
+let state = {
+  domain: "needs",
+  email: "forward",
+  github: "needs",
+  features: new Set()
+};
+
+function resolve(id) {
+  const i = Object.assign({}, INTEGRATIONS[id]);
+  if (id === "github" && state.github === "has") {
+    i.note = "authorize access to the existing account";
+    i.prep = "Be logged into the existing GitHub account.";
+  }
+  return i;
+}
+
+function renderFeatures() {
+  const list = document.getElementById("featureList");
+  list.innerHTML = "";
+  let lastGroup = null;
+  FEATURES.forEach(f => {
+    if (f.group !== lastGroup) {
+      const h = document.createElement("div");
+      h.className = "group-title";
+      h.textContent = f.group;
+      list.appendChild(h);
+      lastGroup = f.group;
+    }
+    const div = document.createElement("div");
+    const on = state.features.has(f.id);
+    div.className = "feature-item" + (on ? " checked" : "");
+    div.setAttribute("role", "checkbox");
+    div.setAttribute("aria-checked", on ? "true" : "false");
+    div.tabIndex = 0;
+    div.innerHTML = `
+      <div class="checkmark"><svg viewBox="0 0 24 24" fill="none" stroke="#050d18" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+      <div class="feature-text">
+        <div class="ftitle">${f.title}</div>
+        <div class="fdesc">${f.desc}</div>
+      </div>`;
+    const toggle = () => {
+      if (state.features.has(f.id)) state.features.delete(f.id);
+      else state.features.add(f.id);
+      renderAll();
+      const again = document.querySelector('[data-fid="' + f.id + '"]');
+      if (again) again.focus({ preventScroll: true });
+    };
+    div.dataset.fid = f.id;
+    div.onclick = toggle;
+    div.onkeydown = e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } };
+    list.appendChild(div);
+  });
+}
+
+function computeIntegrations() {
+  const active = new Set();
+  active.add("dns");
+  if (state.domain === "needs") active.add("domain");
+  if (state.email === "forward") active.add("emailroute");
+  if (state.email === "mailbox") active.add("gwork");
+  if (state.features.size > 0) {
+    active.add("github");
+    active.add("cfstatic");
+    active.add("webanalytics");
+  }
+  state.features.forEach(fid => {
+    const f = FEATURES.find(x => x.id === fid);
+    f.integ.forEach(i => active.add(i));
+  });
+  const order = Object.keys(INTEGRATIONS);
+  return [...active].sort((a, b) =>
+    (INTEGRATIONS[a].layer - INTEGRATIONS[b].layer) || (order.indexOf(a) - order.indexOf(b)));
+}
+
+function renderResults() {
+  const ids = computeIntegrations();
+  document.getElementById("integList").innerHTML = ids.map(id => {
+    const i = resolve(id);
+    const pillText = i.type === "auto" ? "Automated" : "Live — quick";
+    return `<div class="integ-row">
+      <span><span class="lyr">L${i.layer}</span>${i.label}${i.note ? `<br><span class="inote">${i.note}</span>` : ""}</span>
+      <span class="pill ${i.type}">${pillText}</span>
+    </div>`;
+  }).join("");
+
+  const autoCount = ids.filter(id => INTEGRATIONS[id].type === "auto").length;
+  const liveCount = ids.filter(id => INTEGRATIONS[id].type === "live").length;
+  const tailCount = ids.filter(id => INTEGRATIONS[id].asyncTail).length;
+  const maxLayer = Math.max(...ids.map(id => INTEGRATIONS[id].layer));
+  const costIds = ids.filter(id => INTEGRATIONS[id].cost);
+  const forcesBill = ids.includes("railway");
+
+  document.getElementById("summaryBox").innerHTML = `
+    <div>${ids.length} integration${ids.length===1?"":"s"} required</div>
+    <div style="color:var(--green)">${autoCount} fully automated</div>
+    <div style="color:var(--amber)">${liveCount} handled in the live session</div>
+    ${tailCount ? `<div style="color:var(--red)">${tailCount} need a self-serve confirmation after the session</div>` : ""}
+    <div style="margin-top:8px">Highest stack layer: <b style="color:#fff">L${maxLayer}</b> — ${forcesBill ? "layer 4 reached, monthly bill required" : "free tiers cover the stack"}</div>
+    ${costIds.length ? `<div style="color:#9fd0ff">Paid or metered: ${costIds.map(id => INTEGRATIONS[id].label.split(" (")[0]).join(" · ")}</div>` : ""}
+    <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-weight:600; color:#fff">
+      ${liveCount > 0 ? "1 live session required" : "0 live sessions — fully self-serve"}
+    </div>`;
+}
+
+function renderRisks() {
+  const ids = computeIntegrations().filter(id => INTEGRATIONS[id].risk);
+  const card = document.getElementById("riskCard");
+  if (ids.length === 0) { card.style.display = "none"; return; }
+  card.style.display = "block";
+  document.getElementById("riskList").innerHTML = ids.map(id => {
+    const i = INTEGRATIONS[id];
+    const tags = (i.crit ? `<span class="rtag crit">Production risk</span>` : "")
+               + (i.unv ? `<span class="rtag unv">Unverified</span>` : "")
+               + (i.cost ? `<span class="rtag cost">Cost</span>` : "");
+    const extra = i.unv && i.unv !== i.risk ? ` ${i.unv}` : "";
+    return `<div class="risk-row">
+      <div class="rname">${i.label.split(" (")[0]}${tags}</div>
+      <div class="rtext">${i.risk}${extra}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderGaps() {
+  const ids = computeIntegrations();
+  const triggers = ["supabase","d1","zerotrust","stripe","workersai"];
+  const panel = document.getElementById("gapPanel");
+  if (!triggers.some(t => ids.includes(t))) { panel.style.display = "none"; return; }
+  const gaps = [];
+  if (ids.includes("stripe")) {
+    gaps.push(`<b>Payment webhooks:</b> signature check plus idempotency. Highest-risk silent gap; the webhook Worker must not ship without both.`);
+  }
+  gaps.push(`<b>Authorization:</b> check role and ownership on every route, not just login.`);
+  gaps.push(`<b>Input validation and rate limits:</b> on every endpoint that takes input.`);
+  gaps.push(`<b>Secrets:</b> API keys live in Worker secrets, never in the repo.`);
+  panel.style.display = "block";
+  document.getElementById("gapList").innerHTML = gaps.map(g => `<div class="gap-item"><div class="gdot"></div><div>${g}</div></div>`).join("");
+}
+
+function renderTimeline() {
+  const ids = computeIntegrations();
+  const autoIds = ids.filter(id => INTEGRATIONS[id].type === "auto");
+  const liveIds = ids.filter(id => INTEGRATIONS[id].type === "live");
+  const tailIds = ids.filter(id => INTEGRATIONS[id].asyncTail);
+  const steps = [];
+
+  steps.push({
+    dot: "1", cls: "dot-none",
+    label: "Planning (you are here)",
+    sub: "You pick your starting point and functionality. This page works out what is required, the free-tier limits that apply, and what to bring.",
+    items: null
+  });
+
+  if (autoIds.length) {
+    steps.push({
+      dot: String(steps.length+1), cls: "dot-auto",
+      label: "Automated setup (before any live session)",
+      sub: "Configured through each service's API — no scheduling needed.",
+      items: autoIds.map(id => INTEGRATIONS[id].label).join(" · ")
+    });
+  }
+
+  if (liveIds.length) {
+    steps.push({
+      dot: String(steps.length+1), cls: "dot-live",
+      label: "Readiness check (first 2 min of the session)",
+      sub: "Confirm ID / SSN or EIN / bank details are on hand or pre-uploaded, and the forwarding inbox is open. If not ready → reschedule here, before anything else starts.",
+      items: null
+    });
+    steps.push({
+      dot: String(steps.length+1), cls: "dot-live",
+      label: "Single guided live session",
+      sub: "You are on your own device while the steps are narrated and you click through. Includes payment document submission and bank linking if selected. Typically 20–40 min; allow more with many live items.",
+      items: liveIds.map(id => INTEGRATIONS[id].label).join(" · ")
+    });
+  }
+
+  if (tailIds.length) {
+    steps.push({
+      dot: String(steps.length+1), cls: "dot-async",
+      label: "Self-serve confirmation (automated reminder, not a session)",
+      sub: "Micro-deposits land in 1–2 business days. You log in alone and confirm two numbers. A reminder is sent; no scheduling needed.",
+      items: tailIds.map(id => INTEGRATIONS[id].label).join(" · ")
+    });
+  }
+
+  if (steps.length === 2 && !liveIds.length) {
+    steps.push({
+      dot: "✓", cls: "dot-none",
+      label: "Done — no live session required",
+      sub: "Everything selected can be handled entirely through automated setup.",
+      items: null
+    });
+  }
+
+  document.getElementById("tlSteps").innerHTML = steps.map((s, idx) => `
+    <div class="tl-step">
+      <div class="tl-dot-col">
+        <div class="tl-dot ${s.cls}">${s.dot}</div>
+        ${idx < steps.length-1 ? '<div class="tl-line"></div>' : ''}
+      </div>
+      <div class="tl-content">
+        <div class="tl-label">${s.label}</div>
+        <div class="tl-sub">${s.sub}</div>
+        ${s.items ? `<div class="tl-items">${s.items}</div>` : ""}
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderPrep() {
+  const prepItems = computeIntegrations().map(id => ({ id, ...resolve(id) })).filter(i => i.prep);
+  const panel = document.getElementById("prepPanel");
+  if (prepItems.length === 0) { panel.style.display = "none"; return; }
+  panel.style.display = "block";
+  document.getElementById("prepList").innerHTML = prepItems.map(i => `
+    <div class="prep-item">
+      <div class="pdot"></div>
+      <div>
+        <div class="plabel">${i.label}</div>
+        <div class="ptext">${i.prep}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function buildPlan() {
+  const ids = computeIntegrations();
+  const feats = FEATURES.filter(f => state.features.has(f.id)).map(f => "- " + f.title);
+  const lines = [];
+  lines.push("STACK IT UP — my plan (stackitup.dtdm.us)");
+  lines.push("");
+  lines.push("Starting point:");
+  lines.push("- " + START_LABELS.domain[state.domain]);
+  lines.push("- " + START_LABELS.email[state.email]);
+  lines.push("- " + START_LABELS.github[state.github]);
+  lines.push("");
+  lines.push("Functionality:");
+  lines.push(feats.length ? feats.join("\n") : "- (none selected yet)");
+  lines.push("");
+  lines.push("Required integrations (" + ids.length + "):");
+  ids.forEach(id => {
+    const i = INTEGRATIONS[id];
+    lines.push("- L" + i.layer + " " + i.label + " [" + (i.type === "auto" ? "automated" : "live") + "]");
+  });
+  const crit = ids.filter(id => INTEGRATIONS[id].crit);
+  if (crit.length) {
+    lines.push("");
+    lines.push("Production risks to close:");
+    crit.forEach(id => lines.push("- " + INTEGRATIONS[id].label));
+  }
+  return lines.join("\n");
+}
+
+function renderPlanLinks() {
+  const plan = buildPlan();
+  const body = plan.length > 1500 ? plan.slice(0, 1500) + "\n[truncated: use Copy my plan for the full text]" : plan;
+  document.getElementById("mailPlan").href =
+    "mailto:dan@dtdm.us?subject=" + encodeURIComponent("Stack It Up plan") + "&body=" + encodeURIComponent(body);
+}
+
+function renderAll() {
+  renderFeatures();
+  renderResults();
+  renderRisks();
+  renderGaps();
+  renderPrep();
+  renderTimeline();
+  renderPlanLinks();
+}
+
+const ROW_KEYS = { domainRow: "domain", emailRow: "email", githubRow: "github" };
+document.querySelectorAll(".radio-row").forEach(row => {
+  row.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    row.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state[ROW_KEYS[row.id]] = btn.dataset.val;
+    renderAll();
+  });
+});
+
+document.getElementById("copyPlan").addEventListener("click", () => {
+  const text = buildPlan();
+  const status = document.getElementById("copyStatus");
+  const done = ok => { status.textContent = ok ? "Plan copied." : "Copy failed. Select the text manually."; setTimeout(() => { status.textContent = ""; }, 3000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta); done(ok);
+  }
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+renderAll();
+
+/* Matrix rain */
+(function(){
+  var c = document.getElementById("rain"), x = c.getContext("2d");
+  var chars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789";
+  var size = 16, cols, drops;
+  function init(){
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    cols = Math.ceil(c.width / size);
+    drops = []; for (var i=0;i<cols;i++) drops[i] = Math.random() * -50;
+  }
+  function draw(){
+    x.fillStyle = "rgba(5,13,24,0.08)";
+    x.fillRect(0,0,c.width,c.height);
+    x.fillStyle = "#0088ff";
+    x.font = size + "px 'Share Tech Mono', monospace";
+    for (var i=0;i<cols;i++){
+      var ch = chars.charAt(Math.floor(Math.random()*chars.length));
+      x.fillText(ch, i*size, drops[i]*size);
+      if (drops[i]*size > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  init();
+  window.addEventListener("resize", init);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(draw, 50);
+})();
+</script>
+</body>
+</html>
