@@ -124,6 +124,11 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,3.2vw,30px);c
 .card p{color:#c3d9ef;font-size:15.5px;line-height:1.55}
 .privacy-note{margin-top:18px;font-family:var(--sans);font-size:14px;color:var(--muted)}
 
+.intake-box{position:relative;border:1px solid var(--blue);background:rgba(5,13,24,.55);padding:28px;box-shadow:0 0 28px rgba(0,136,255,.12)}
+.intake-box::before,.intake-box::after{content:"";position:absolute;width:18px;height:18px;border:3px solid var(--blue)}
+.intake-box::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.intake-box::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+@media (max-width:640px){.intake-box{padding:16px}}
 /* Planner (intake model) */
 .planner{font-family:var(--sans)}
 .pt{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--blue);margin:34px 0 14px}
@@ -238,6 +243,8 @@ footer a:hover{text-decoration:underline}
   *{color:#111 !important;text-shadow:none !important;box-shadow:none !important;animation:none !important}
   body{font-size:12px}
   .wrap{max-width:none;padding:0}
+  .intake-box{border:none !important;background:transparent !important;padding:0 !important}
+  .intake-box::before,.intake-box::after{display:none}
   section{padding:0}
   .status-card,.pcard,.gap-panel,.prep-panel,.timeline,.feature-item{background:#fff !important;border:1px solid #888 !important;break-inside:avoid}
   .radio-row button{background:#fff !important;border:1px solid #bbb !important}
@@ -310,6 +317,7 @@ footer a:hover{text-decoration:underline}
 
   <section id="planner" class="planner">
     <div class="wrap">
+      <div class="intake-box">
       <div class="sec-head"><h2>Your Stack</h2><span class="tag">pick &rarr; plan</span></div>
       <p class="sec-sub">Select what applies. Required tools, limits and setup steps update as you go.</p>
 
@@ -394,6 +402,7 @@ footer a:hover{text-decoration:underline}
       <div class="foot-note">
         Layers: 0 = domain, Cloudflare, GitHub · 1 = a Worker · 2 = Cloudflare storage (D1, KV, R2) · 3 = external services (Resend, Stripe, Supabase, Turnstile, Zero Trust) · 4 = a real server (Railway, Mongo). Layers 0–3 stay on free tiers; layer 4 is the first that costs money by default.<br>
         Limits checked 2026-11-14 and may change; confirm on each vendor's page before you commit. Not verified: MailerLite limits, booking-vendor limits, D1 and Mongo backup features, custom-endpoint rate limiting. Confirm before storing customer data.
+      </div>
       </div>
     </div>
   </section>
