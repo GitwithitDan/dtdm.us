@@ -226,6 +226,32 @@ footer a{color:var(--blue);text-decoration:none}
 footer a:hover{text-decoration:underline}
 .fine{font-size:11px;color:var(--muted)}
 
+
+.print-only{display:none}
+@media print{
+  @page{margin:.5in}
+  html,body{background:#fff !important}
+  #rain,.grid,.scan,header.hero,#how,.actions,.jump,footer .fine,.status-hint,#featureList .group-title,#featureList .feature-item:not(.checked),.pt:nth-of-type(2),.sec-sub,.sec-head{display:none !important}
+  .print-only{display:block !important;margin-bottom:14px}
+  .print-only h1{font-family:Arial,sans-serif;font-size:22px;color:#000 !important;text-shadow:none;margin:0 0 4px}
+  .print-only p{font-family:Arial,sans-serif;font-size:12px;color:#333 !important}
+  *{color:#111 !important;text-shadow:none !important;box-shadow:none !important;animation:none !important}
+  body{font-size:12px}
+  .wrap{max-width:none;padding:0}
+  section{padding:0}
+  .status-card,.pcard,.gap-panel,.prep-panel,.timeline,.feature-item{background:#fff !important;border:1px solid #888 !important;break-inside:avoid}
+  .radio-row button{background:#fff !important;border:1px solid #bbb !important}
+  .radio-row button.active{background:#e6e6e6 !important;border:1px solid #000 !important;font-weight:700}
+  .radio-row button:not(.active){display:none}
+  .pill,.rtag{border:1px solid #888}
+  .integ-row,.risk-row,.prep-item,.tl-step,.gap-item{break-inside:avoid}
+  .status-grid{grid-template-columns:1fr 1fr 1fr !important}
+  .results{grid-template-columns:1fr 1fr !important;margin-top:16px}
+  .pcard,.timeline,.gap-panel,.prep-panel{break-inside:auto !important}
+  .pt{color:#000 !important}
+  .foot-note{color:#333 !important}
+  footer{display:none !important}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.feature-item,.radio-row button{transition:none}
@@ -287,6 +313,7 @@ footer a:hover{text-decoration:underline}
       <div class="sec-head"><h2>Your Stack</h2><span class="tag">pick &rarr; plan</span></div>
       <p class="sec-sub">Select what applies. Required tools, limits and setup steps update as you go.</p>
 
+      <div class="print-only"><h1>Stack It Up: my plan</h1><p>Generated at stackitup.dtdm.us by Dan the Digital Man. <span id="printDate"></span></p></div>
       <div class="pt">1 · Starting point</div>
       <div class="status-grid">
         <div class="status-card">
@@ -359,6 +386,7 @@ footer a:hover{text-decoration:underline}
 
       <div class="actions">
         <button type="button" class="btn small" id="copyPlan">Copy my plan</button>
+        <button type="button" class="btn small ghost" id="printPlan">Print / Save as PDF</button>
         <a class="btn small ghost" id="mailPlan" href="mailto:dan@dtdm.us">&#9993; Email my plan to Dan</a>
         <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
       </div>
@@ -804,6 +832,11 @@ document.getElementById("copyPlan").addEventListener("click", () => {
     let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
     document.body.removeChild(ta); done(ok);
   }
+});
+
+document.getElementById("printPlan").addEventListener("click", () => {
+  document.getElementById("printDate").textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  window.print();
 });
 
 document.getElementById("yr").textContent = new Date().getFullYear();
