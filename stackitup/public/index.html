@@ -277,7 +277,7 @@ footer a:hover{text-decoration:underline}
       <div class="eyebrow">// dan the digital man</div>
       <nav class="topnav" aria-label="Site links">
         <a class="navlink" href="https://dtdm.us/learn/">Blog</a>
-        <a class="navlink mail" href="mailto:dan@dtdm.us">&#9993; dan@dtdm.us</a>
+        <a class="navlink mail" href="https://dtdm.us">dtdm.us</a>
       </nav>
     </div>
     <h1>Stack It <span>Up.</span></h1>
@@ -308,7 +308,7 @@ footer a:hover{text-decoration:underline}
         <article class="card">
           <span class="step">Step 3</span>
           <h3>Read your plan</h3>
-          <p>Get the required tools, their free-tier limits, the production gaps to close, what to have ready, and how a setup session would run.</p>
+          <p>Get the required tools, their free-tier limits, the production gaps to close, what to have ready, and the order to set it all up in.</p>
         </article>
       </div>
       <p class="privacy-note">Nothing you select is sent or stored. Your choices stay in this browser tab until you close it.</p>
@@ -377,25 +377,24 @@ footer a:hover{text-decoration:underline}
 
       <div class="prep-panel" id="prepPanel" style="display:none;">
         <h3>What to have ready</h3>
-        <div class="prep-sub">Have these on hand before a live setup session. They are restated as a yes/no check in the first 2 minutes.</div>
+        <div class="prep-sub">Gather these before you start so you do not have to stop partway through.</div>
         <div id="prepList"></div>
       </div>
 
       <div class="timeline">
-        <h3>Setup session structure</h3>
+        <h3>Your setup order</h3>
         <div id="tlSteps"></div>
         <div class="legend">
-          <span><span class="dot-sm" style="background:var(--blue)"></span>No human needed</span>
-          <span><span class="dot-sm" style="background:var(--green)"></span>Automated setup</span>
-          <span><span class="dot-sm" style="background:var(--amber)"></span>Handled in the single live session</span>
-          <span><span class="dot-sm" style="background:var(--red)"></span>Self-serve confirmation after (no session)</span>
+          <span><span class="dot-sm" style="background:var(--blue)"></span>Planning</span>
+          <span><span class="dot-sm" style="background:var(--green)"></span>No separate signup</span>
+          <span><span class="dot-sm" style="background:var(--amber)"></span>Needs its own account or signup</span>
+          <span><span class="dot-sm" style="background:var(--red)"></span>Confirmation that arrives days later</span>
         </div>
       </div>
 
       <div class="actions">
         <button type="button" class="btn small" id="copyPlan">Copy my plan</button>
         <button type="button" class="btn small ghost" id="printPlan">Print / Save as PDF</button>
-        <a class="btn small ghost" id="mailPlan" href="mailto:dan@dtdm.us">&#9993; Email my plan to Dan</a>
         <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
       </div>
 
@@ -416,7 +415,7 @@ footer a:hover{text-decoration:underline}
 </footer>
 
 <script>
-// type: auto | live. layer: 0-4 (stack layer). risk/crit/unv/cost feed the limits card.
+// type: auto = no separate signup | live = needs its own account or signup. layer: 0-4 (stack layer). risk/crit/unv/cost feed the limits card.
 const INTEGRATIONS = {
   domain:   { label: "Domain registration (Cloudflare Registrar)", type: "auto", layer: 0, prep: null },
   dns:      { label: "Cloudflare DNS, SSL, CDN, DDoS, free WAF", type: "auto", layer: 0, prep: null },
@@ -476,13 +475,13 @@ const INTEGRATIONS = {
               note: "one consent click",
               prep: "Nothing beyond being logged into the relevant account." },
   zerotrust:{ label: "Cloudflare Zero Trust (staff login gate)", type: "live", layer: 3,
-              note: "login method and access policy set in session",
+              note: "login method and access policy set during setup",
               risk: "Free for up to 50 users. Fits staff access, not public customer logins.",
               prep: "The email addresses of every staff member who needs access." },
   stripe:   { label: "Stripe / PayPal (payments)", type: "live", layer: 3,
-              note: "Docs + bank linking done live. Micro-deposit confirmation happens after, self-serve.", asyncTail: true,
+              note: "Identity documents and bank linking at signup. Micro-deposit confirmation follows 1–2 business days later.", asyncTail: true,
               risk: "The source chart covers Stripe Checkout only; PayPal was not checked. Fees were not checked.",
-              prep: "Government-issued photo ID — either webcam-ready at the time of the session, or a clear photo already saved to your device. SSN (individual) or EIN (business). Bank account and routing number." },
+              prep: "Government-issued photo ID, either ready for your webcam or as a clear photo saved on your device. SSN (individual) or EIN (business). Bank account and routing number." },
   stripewh: { label: "Stripe webhook Worker (signature check + idempotency)", type: "auto", layer: 3,
               risk: "Highest-risk gap. Verify the Stripe-Signature header against the raw body. Add idempotency checks so retries do not duplicate fulfillment. Neither is optional.",
               crit: true, prep: null },
@@ -506,7 +505,7 @@ const INTEGRATIONS = {
               note: "GitHub OAuth signup, one click",
               risk: "After a one-time $5 trial credit, Hobby is $5 per month including $5 of usage. No permanent free tier. The only component here that forces a monthly bill.",
               cost: true,
-              prep: "An existing GitHub account (set up earlier in the same session). A payment method for the $5 per month plan." }
+              prep: "An existing GitHub account (created earlier in this setup). A payment method for the $5 per month plan." }
 };
 
 // group = heading in the checklist
@@ -625,7 +624,7 @@ function renderResults() {
   const ids = computeIntegrations();
   document.getElementById("integList").innerHTML = ids.map(id => {
     const i = resolve(id);
-    const pillText = i.type === "auto" ? "Automated" : "Live — quick";
+    const pillText = i.type === "auto" ? "No signup" : "Own signup";
     return `<div class="integ-row">
       <span><span class="lyr">L${i.layer}</span>${i.label}${i.note ? `<br><span class="inote">${i.note}</span>` : ""}</span>
       <span class="pill ${i.type}">${pillText}</span>
@@ -640,14 +639,14 @@ function renderResults() {
   const forcesBill = ids.includes("railway");
 
   document.getElementById("summaryBox").innerHTML = `
-    <div>${ids.length} integration${ids.length===1?"":"s"} required</div>
-    <div style="color:var(--green)">${autoCount} fully automated</div>
-    <div style="color:var(--amber)">${liveCount} handled in the live session</div>
-    ${tailCount ? `<div style="color:var(--red)">${tailCount} need a self-serve confirmation after the session</div>` : ""}
+    <div>${ids.length} part${ids.length===1?"":"s"} in your stack</div>
+    <div style="color:var(--green)">${autoCount} set up inside Cloudflare or your repo, no separate signup</div>
+    <div style="color:var(--amber)">${liveCount} ${liveCount===1?"needs":"need"} ${liveCount===1?"its":"their"} own account or signup</div>
+    ${tailCount ? `<div style="color:var(--red)">${tailCount} ${tailCount===1?"needs":"need"} a confirmation that arrives days after signup</div>` : ""}
     <div style="margin-top:8px">Highest stack layer: <b style="color:#fff">L${maxLayer}</b> — ${forcesBill ? "layer 4 reached, monthly bill required" : "free tiers cover the stack"}</div>
     ${costIds.length ? `<div style="color:#9fd0ff">Paid or metered: ${costIds.map(id => INTEGRATIONS[id].label.split(" (")[0]).join(" · ")}</div>` : ""}
     <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--line); font-weight:600; color:#fff">
-      ${liveCount > 0 ? "1 live session required" : "0 live sessions — fully self-serve"}
+      ${liveCount > 0 ? liveCount + " separate account" + (liveCount===1?"":"s") + " to create" : "No separate accounts to create"}
     </div>`;
 }
 
@@ -694,49 +693,49 @@ function renderTimeline() {
 
   steps.push({
     dot: "1", cls: "dot-none",
-    label: "Planning (you are here)",
-    sub: "You pick your starting point and functionality. This page works out what is required, the free-tier limits that apply, and what to bring.",
+    label: "Plan (you are here)",
+    sub: "Pick your starting point and the functionality you want. This page works out what is required, the free-tier limits that apply, and what to gather.",
     items: null
   });
-
-  if (autoIds.length) {
-    steps.push({
-      dot: String(steps.length+1), cls: "dot-auto",
-      label: "Automated setup (before any live session)",
-      sub: "Configured through each service's API — no scheduling needed.",
-      items: autoIds.map(id => INTEGRATIONS[id].label).join(" · ")
-    });
-  }
 
   if (liveIds.length) {
     steps.push({
       dot: String(steps.length+1), cls: "dot-live",
-      label: "Readiness check (first 2 min of the session)",
-      sub: "Confirm ID / SSN or EIN / bank details are on hand or pre-uploaded, and the forwarding inbox is open. If not ready → reschedule here, before anything else starts.",
+      label: "Gather what you need",
+      sub: "Collect everything in the \"What to have ready\" list above so you can finish each signup in one sitting.",
       items: null
     });
     steps.push({
       dot: String(steps.length+1), cls: "dot-live",
-      label: "Single guided live session",
-      sub: "You are on your own device while the steps are narrated and you click through. Includes payment document submission and bank linking if selected. Typically 20–40 min; allow more with many live items.",
+      label: "Create the accounts",
+      sub: "Each of these has its own signup. Create the account, then connect it to your stack. Payment signups include identity and bank checks, so allow extra time for those.",
       items: liveIds.map(id => INTEGRATIONS[id].label).join(" · ")
+    });
+  }
+
+  if (autoIds.length) {
+    steps.push({
+      dot: String(steps.length+1), cls: "dot-auto",
+      label: "Set up the parts that need no separate signup",
+      sub: "These are created inside your Cloudflare account or your GitHub repository, or are code you add to the site. Nothing else to register.",
+      items: autoIds.map(id => INTEGRATIONS[id].label).join(" · ")
     });
   }
 
   if (tailIds.length) {
     steps.push({
       dot: String(steps.length+1), cls: "dot-async",
-      label: "Self-serve confirmation (automated reminder, not a session)",
-      sub: "Micro-deposits land in 1–2 business days. You log in alone and confirm two numbers. A reminder is sent; no scheduling needed.",
+      label: "Finish the confirmations that arrive later",
+      sub: "Micro-deposits land in 1–2 business days. Log back in and confirm the two amounts. Put a reminder on your calendar so this does not stall.",
       items: tailIds.map(id => INTEGRATIONS[id].label).join(" · ")
     });
   }
 
-  if (steps.length === 2 && !liveIds.length) {
+  if (!liveIds.length) {
     steps.push({
       dot: "✓", cls: "dot-none",
-      label: "Done — no live session required",
-      sub: "Everything selected can be handled entirely through automated setup.",
+      label: "Done: no separate accounts to create",
+      sub: "Everything selected is set up inside Cloudflare and your GitHub repository.",
       items: null
     });
   }
@@ -789,7 +788,7 @@ function buildPlan() {
   lines.push("Required integrations (" + ids.length + "):");
   ids.forEach(id => {
     const i = INTEGRATIONS[id];
-    lines.push("- L" + i.layer + " " + i.label + " [" + (i.type === "auto" ? "automated" : "live") + "]");
+    lines.push("- L" + i.layer + " " + i.label + " [" + (i.type === "auto" ? "no separate signup" : "needs signup") + "]");
   });
   const crit = ids.filter(id => INTEGRATIONS[id].crit);
   if (crit.length) {
@@ -800,13 +799,6 @@ function buildPlan() {
   return lines.join("\n");
 }
 
-function renderPlanLinks() {
-  const plan = buildPlan();
-  const body = plan.length > 1500 ? plan.slice(0, 1500) + "\n[truncated: use Copy my plan for the full text]" : plan;
-  document.getElementById("mailPlan").href =
-    "mailto:dan@dtdm.us?subject=" + encodeURIComponent("Stack It Up plan") + "&body=" + encodeURIComponent(body);
-}
-
 function renderAll() {
   renderFeatures();
   renderResults();
@@ -814,7 +806,6 @@ function renderAll() {
   renderGaps();
   renderPrep();
   renderTimeline();
-  renderPlanLinks();
 }
 
 const ROW_KEYS = { domainRow: "domain", emailRow: "email", githubRow: "github" };
