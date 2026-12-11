@@ -216,7 +216,7 @@ form.kit label.consent{font-size:12.5px;line-height:1.45;color:#a9c4de}
   <section id="tools">
     <div class="wrap">
       <div class="sec-head"><h2>Tools</h2><span class="tag">free &middot; no email needed</span></div>
-      <p class="sec-sub">Free tools that run right in your browser. Open one and use it. No email required.</p>
+      <p class="sec-sub">Free tools and browser extensions. Open one and use it. No email required.</p>
       <div class="cards" id="toolCards"></div>
     </div>
   </section>
@@ -255,7 +255,8 @@ var PRODUCTS = [
 ];
 var TOOLS = [
   { badge:"Free Tool", title:"Stack It Up", desc:"See what you'll need to set up your website. Pick the features you want and get the tools, free-tier limits, risks and setup order.", url:"https://stackitup.dtdm.us" },
-  { badge:"Free Tool", title:"Back Me Up", desc:"Find what exists in only one place, back it up and organize it. A step-by-step checklist with copy-and-paste prompts for your own Claude account.", url:"https://backmeup.dtdm.us" }
+  { badge:"Free Tool", title:"Back Me Up", desc:"Find what exists in only one place, back it up and organize it. A step-by-step checklist with copy-and-paste prompts for your own Claude account.", url:"https://backmeup.dtdm.us" },
+  { badge:"Free Extension &middot; Chrome &amp; Edge", title:"PageHold", desc:"Stops pages jumping while they load and blocks clicks that land on something that just moved. Free download, no data collected.", url:"/pagehold/", cta:"Download &amp; Install" }
 ];
 var PRIVACY_URL = "/privacy.html";
 var TERMS_URL = "/terms.html";
@@ -313,10 +314,10 @@ function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&a
   var host = document.getElementById("toolCards"), html = "";
   TOOLS.forEach(function(t){
     html += '<article class="card">' +
-      '<span class="badge">' + esc(t.badge) + '</span>' +
+      '<span class="badge">' + t.badge + '</span>' +
       '<h3>' + esc(t.title) + '</h3>' +
       '<p>' + esc(t.desc) + '</p>' +
-      '<a class="btn" href="' + esc(t.url) + '" rel="noopener" onclick="if(window.fbq){fbq(\'track\',\'ViewContent\',{content_name:\'' + esc(t.title) + '\'});}">Open Tool</a>' +
+      '<a class="btn" href="' + esc(t.url) + '" rel="noopener" onclick="if(window.fbq){fbq(\'track\',\'ViewContent\',{content_name:\'' + esc(t.title) + '\'});}">' + (t.cta || 'Open Tool') + '</a>' +
     '</article>';
   });
   host.innerHTML = html;
