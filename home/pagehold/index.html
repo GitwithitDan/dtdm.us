@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageHold for Chrome &amp; Edge | Dan the Digital Man</title>
+<meta name="description" content="PageHold is a free Chrome and Edge extension that stops pages jumping while they load and blocks clicks that land on content that just moved.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/jpeg" sizes="32x32" href="/favicon.jpg">
+<link rel="apple-touch-icon" href="/favicon.jpg">
+<link rel="canonical" href="https://home.dtdm.us/pagehold/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dan the Digital Man">
+<meta property="og:title" content="PageHold for Chrome &amp; Edge">
+<meta property="og:description" content="A free extension that stops pages jumping while they load and blocks clicks that land on content that just moved.">
+<meta property="og:url" content="https://home.dtdm.us/pagehold/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PageHold for Chrome &amp; Edge">
+<meta name="twitter:description" content="A free extension that stops pages jumping while they load and blocks clicks that land on content that just moved.">
+
+<!-- Meta Pixel Code (ID 1790241192149187) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1790241192149187');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1790241192149187&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050d18;
+  --blue:#0088ff;
+  --blue-dim:rgba(0,136,255,.35);
+  --blue-faint:rgba(0,136,255,.08);
+  --text:#cfe6ff;
+  --muted:#7fa3c7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden;
+}
+.grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,136,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,136,255,.06) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+header{padding:56px 0 24px;text-align:center}
+.eyebrow{font-family:'Share Tech Mono',monospace;color:var(--blue);letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+.eyebrow a{color:var(--blue);text-decoration:none}
+h1{
+  font-family:'Orbitron',sans-serif;font-weight:900;
+  font-size:clamp(30px,6vw,52px);line-height:1.1;margin:14px 0 16px;
+  color:#fff;text-shadow:0 0 24px var(--blue-dim);
+}
+h1 span{color:var(--blue)}
+.lede{max-width:640px;margin:0 auto 26px;color:#b3cde6;font-size:17px}
+
+.btn{
+  display:inline-block;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;padding:14px 24px;
+  border:1px solid var(--blue);color:#fff;background:var(--blue);
+  transition:box-shadow .2s,transform .2s;
+}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 22px var(--blue);transform:translateY(-1px);outline:none}
+.meta{font-family:'Share Tech Mono',monospace;color:var(--muted);font-size:13px;margin-top:12px}
+
+.panel{
+  background:rgba(5,13,24,.82);border:1px solid var(--blue-dim);
+  padding:24px;margin:22px 0;position:relative;
+}
+.panel::before,.panel::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--blue)}
+.panel::before{top:-1px;left:-1px;border-right:none;border-bottom:none}
+.panel::after{bottom:-1px;right:-1px;border-left:none;border-top:none}
+h2{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(18px,3vw,24px);color:#fff;margin-bottom:12px}
+p{color:#c3d9ef}
+ul,ol{margin:8px 0 0 22px;color:#c3d9ef}
+li{margin:6px 0}
+code{font-family:'Share Tech Mono',monospace;background:#020912;border:1px solid var(--blue-dim);padding:1px 6px;color:#fff}
+strong{color:#fff}
+
+footer{padding:36px 0 56px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--blue-dim);margin-top:30px}
+footer a{color:var(--blue);text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow"><a href="/#tools">// dan the digital man &middot; tools</a></div>
+    <h1>Page<span>Hold</span></h1>
+    <p class="lede">A free extension for Chrome and Edge that stops pages jumping while they load, and blocks a click that lands on something that just moved under your cursor.</p>
+    <a class="btn" href="/pagehold/PageHold-1.4.0-chrome-edge.zip" download onclick="if(window.fbq){fbq('track','Lead',{content_name:'PageHold Chrome Edge'});}">Download for Chrome &amp; Edge</a>
+    <div class="meta">Version 1.4.0 &middot; ZIP &middot; 13 KB &middot; collects no data</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="panel">
+      <h2>What it does</h2>
+      <ul>
+        <li><strong>Holds the page.</strong> Shows a short loading screen until the page is ready, so you don't watch it jump around (8 seconds at most).</li>
+        <li><strong>Blocks stolen clicks.</strong> If a banner or button pops in and your click lands where something just moved, PageHold cancels that click and tells you. Click again and it goes through.</li>
+        <li><strong>Stays out of your way.</strong> Scrolling is never blocked, and anything you open yourself (menus, dropdowns) doesn't count.</li>
+        <li><strong>Turn either part off</strong> from the PageHold button in your toolbar.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Install in Google Chrome</h2>
+      <ol>
+        <li>Click <strong>Download for Chrome &amp; Edge</strong> above.</li>
+        <li>Open your Downloads folder, right-click <code>PageHold-1.4.0-chrome-edge.zip</code> and choose <strong>Extract All</strong> (Windows) or double-click it (Mac). You get a folder called <code>PageHold-1.4.0</code>. Keep it somewhere you won't delete it, such as Documents.</li>
+        <li>In Chrome, type <code>chrome://extensions</code> in the address bar and press Enter.</li>
+        <li>Turn on the <strong>Developer mode</strong> switch at the top right.</li>
+        <li>Click <strong>Load unpacked</strong> and select the <code>PageHold-1.4.0</code> folder.</li>
+        <li>Click the puzzle-piece icon next to the address bar and pin <strong>PageHold</strong> so its button stays visible.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>Install in Microsoft Edge</h2>
+      <ol>
+        <li>Download and extract the ZIP the same way (steps 1 and 2 above).</li>
+        <li>In Edge, type <code>edge://extensions</code> in the address bar and press Enter.</li>
+        <li>Turn on the <strong>Developer mode</strong> switch in the left-hand panel.</li>
+        <li>Click <strong>Load unpacked</strong> and select the <code>PageHold-1.4.0</code> folder.</li>
+        <li>Click the puzzle-piece icon next to the address bar and click the eye icon next to <strong>PageHold</strong> to show it in the toolbar.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>Good to know</h2>
+      <ul>
+        <li>Don't delete or move the <code>PageHold-1.4.0</code> folder after installing. The browser runs PageHold from that folder.</li>
+        <li>The browser may show a reminder that you have developer-mode extensions on. That's normal for extensions installed from a file.</li>
+        <li>To update later, download the new version, replace the folder, then click the reload arrow on PageHold's card in the extensions page.</li>
+        <li>PageHold runs entirely in your browser and sends nothing anywhere.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="yr"></span> Dan the Digital Man &middot; <a href="/">home.dtdm.us</a> &middot; <a href="https://dtdm.us">dtdm.us</a></p>
+    <p style="margin-top:8px"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Service</a></p>
+  </div>
+</footer>
+
+<script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
