@@ -1,0 +1,13 @@
+{
+  "name": "twelveaxes-dtdm-us",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "twelveaxes.dtdm.us",
+      "custom_domain": true
+    }
+  ]
+}
